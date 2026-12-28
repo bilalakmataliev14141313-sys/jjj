@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электропроводка на объекте</title>
+<style>
+  :root { color-scheme: light dark; --bg:#e6e5e1; --text:#1d1e20; --accent:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#222325; --text:#ecebe7; --accent:#ff6b5e; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui, sans-serif; }
+  main { max-width:420px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.6rem; line-height:1.2; margin:0 0 16px; }
+  video { display:block; width:100%; max-height:75vh; background:#000; }
+  .parts { display:flex; gap:8px; margin:12px 0; }
+  button { flex:1; padding:12px; font:inherit; cursor:pointer; background:transparent;
+           color:var(--text); border:2px solid var(--text); }
+  button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:700; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Электропроводка на объекте</h1>
+  <h6>Видео с объекта, где проводка выполнена по всем правилам и стандартам.</h6>
+
+  <video id="player" src="video_small.mp4" controls playsinline preload="metadata"></video>
+
+  <a href="video_small.mp4" download>Скачать видео</a>
+</main>
+
+<script>
+  const player = document.getElementById('player');
+  const buttons = document.querySelectorAll('button[data-start]');
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    player.currentTime = Number(button.dataset.start);
+    player.play();
+  }));
+
+  player.addEventListener('timeupdate', () => {
+    const second = player.currentTime >= 171.2;
+    buttons[0].setAttribute('aria-pressed', !second);
+    buttons[1].setAttribute('aria-pressed', second);
+  });
+</script>
+</body>
+</html>
